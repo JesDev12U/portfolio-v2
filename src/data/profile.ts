@@ -23,7 +23,6 @@ export const profile = {
     { icon: 'carbon:education', label: 'Formación', value: 'Ingeniero en Informática' },
     { logo: upiicsa, alt: 'Logo de la UPIICSA', label: 'Escuela', value: 'UPIICSA, IPN' },
     { logo: cecyt12, alt: 'Escudo del CECyT 12 Josué Mirlenbrink Mendoza', label: 'Técnico en Informática', value: 'CECyT 12, IPN' },
-    { icon: 'carbon:translate', label: 'Idiomas', value: 'Español nativo, inglés técnico' },
   ] as Dato[],
 
 };

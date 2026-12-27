@@ -40,7 +40,7 @@ const encabezado = 'border-b border-linea pb-2 text-[1.0625rem] font-medium text
             <div class="mt-4.5">
               <div class={fila}>
                 <p class={puesto}><strong>{e.titulo}</strong><span>{e.detalle}</span></p>
-                <p class={fecha}>{e.periodo}<br /><span class="opacity-85">{e.lugar}</span></p>
+                <p class={fecha}>{e.periodo}{e.periodo && <br />}<span class="opacity-85">{e.lugar}</span></p>
               </div>
               <ul class="mt-2.5 grid gap-2 text-suave print:gap-1.2 print:text-tinta-suave">
                 {e.logros.map((l) => (
@@ -52,6 +52,13 @@ const encabezado = 'border-b border-linea pb-2 text-[1.0625rem] font-medium text
         </section>
       ))}
 
+      <section class="mt-7 print:mt-4" aria-labelledby="cv-hab">
+        <h3 class={encabezado} id="cv-hab">Habilidades técnicas</h3>
+        <dl class="mt-3.5 grid gap-3">
+          {cv.habilidades.map((h) => <div class="sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4"><dt class="font-medium text-texto print:text-tinta">{h.area}</dt><dd class="text-suave print:text-tinta-suave">{h.texto}</dd></div>)}
+        </dl>
+      </section>
+
       <section class="mt-7 print:mt-4" aria-labelledby="cv-edu">
         <h3 class={encabezado} id="cv-edu">Educación</h3>
         {cv.educacion.map((e) => (
@@ -62,11 +69,14 @@ const encabezado = 'border-b border-linea pb-2 text-[1.0625rem] font-medium text
         ))}
       </section>
 
-      <section class="mt-7 print:mt-4" aria-labelledby="cv-hab">
-        <h3 class={encabezado} id="cv-hab">Habilidades técnicas</h3>
-        <dl class="mt-3.5 grid gap-3">
-          {cv.habilidades.map((h) => <div class="sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4"><dt class="font-medium text-texto print:text-tinta">{h.area}</dt><dd class="text-suave print:text-tinta-suave">{h.texto}</dd></div>)}
-        </dl>
+      <section class="mt-7 print:mt-4" aria-labelledby="cv-cert">
+        <h3 class={encabezado} id="cv-cert">Certificaciones</h3>
+        {cv.certificaciones.map((c) => (
+          <div class:list={[fila, 'mt-3.5']}>
+            <p class={puesto}><strong>{c.titulo}</strong><span>{c.emisor}</span></p>
+            <p class={fecha}>{c.fecha}</p>
+          </div>
+        ))}
       </section>
     </article>
   </div>

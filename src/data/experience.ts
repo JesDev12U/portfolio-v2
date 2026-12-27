@@ -80,14 +80,14 @@ export const job = {
       icon: 'carbon:favorite',
       title: 'Bot de WhatsApp para una boda',
       description:
-        'Bot con la API de Meta que envió invitaciones y recordatorios y confirmó la asistencia de 110 invitados, integrado con Google Sheets para que los organizadores llevaran el control.',
+        'Bot con la API de Meta que invitó a más de 110 invitados y agilizó el registro de asistencia de la boda, antes lento con Google Sheets, con el que sigue integrado para el control de los organizadores.',
       stack: ['WhatsApp', 'Google Sheets'],
     },
     {
       icon: 'carbon:email',
       title: 'Correo corporativo para GrupoRI',
       description:
-        'Con mi emprendimiento, compré el dominio en Cloudflare y configuré los correos corporativos en Microsoft para una empresa de logística de transporte.',
+        'Con mi emprendimiento, compré el dominio en Cloudflare y configuré los correos corporativos en Microsoft, con usuarios para 4 colaboradores de una empresa de logística de transporte.',
       stack: ['Cloudflare', 'Microsoft'],
     },
   ],
