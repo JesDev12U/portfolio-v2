@@ -1,0 +1,30 @@
+---
+// Habilidades técnicas: un bloque por área, con el logo de cada tecnología (los datos viven en src/data/skills.ts).
+import { Icon } from 'astro-icon/components';
+import { habilidades } from '../data/skills';
+import { techIcon, techColor } from '../data/icons';
+---
+
+<section id="habilidades" class="py-sec [--ac:var(--color-menta)]" aria-labelledby="h-hab">
+  <div class="cuerpo">
+    <h2 class="titulo t-sec" id="h-hab">Habilidades técnicas</h2>
+    <p class="nota">Con lo que construyo, despliego y automatizo.</p>
+
+    <div class="mt-[clamp(1.5rem,4svh,2.5rem)] grid gap-x-[clamp(2rem,4vw,4rem)] gap-y-10 lg:grid-cols-2">
+      {habilidades.map((g, i) => (
+        <section class="relative border-t border-linea-fuerte pt-5 before:absolute before:-top-px before:left-0 before:h-0.5 before:w-10 before:bg-ac" aria-labelledby={`hab-${i}`}>
+          <h3 class="text-[1.1875rem] leading-snug font-medium text-texto" id={`hab-${i}`}>{g.titulo}</h3>
+          <p class="mt-1 text-[0.9375rem] text-suave text-pretty">{g.nota}</p>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {g.techs.map((t) => (
+              <li class="inline-flex items-center gap-2.5 rounded-ctl border border-linea bg-elev/70 py-2 pr-3.5 pl-2.5 text-[0.9375rem] leading-none text-texto" style={techColor(t) ? `--tc: ${techColor(t)}` : undefined}>
+                <Icon class="size-5 shrink-0 text-(--tc,var(--color-suave))" name={techIcon(t) ?? 'carbon:code'} width="20" height="20" aria-hidden="true" />
+                <span translate="no">{t}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</section>

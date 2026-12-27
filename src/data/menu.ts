@@ -4,5 +4,6 @@ export const menu = [
   { id: 'trabajo', label: 'Experiencia' },
   { id: 'proyectos', label: 'Proyectos' },
   { id: 'sitios', label: 'Sitios' },
+  { id: 'habilidades', label: 'Habilidades' },
   { id: 'certificaciones', label: 'Certificaciones' },
 ];

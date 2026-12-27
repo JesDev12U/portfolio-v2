@@ -63,6 +63,27 @@ const map: Record<string, string> = {
   'Google Sheets': 'simple-icons:googlesheets',
   Cloudflare: 'simple-icons:cloudflare',
   Microsoft: 'logos:microsoft-icon',
+  'Android Studio': 'simple-icons:androidstudio',
+  'Emuladores AVD': 'carbon:mobile',
+  'API REST': 'carbon:api',
+  SQL: 'carbon:data-base',
+  VirtualBox: 'simple-icons:virtualbox',
+  KVM: 'carbon:virtual-machine',
+  QEMU: 'simple-icons:qemu',
+  'Servidores autohospedados': 'carbon:bare-metal-server',
+  VPS: 'carbon:cloud',
+  'Compra de dominios': 'carbon:earth',
+  'API de Meta': 'simple-icons:meta',
+  EvolutionAPI: 'carbon:chat-bot',
+  'IA generativa': 'carbon:ai',
+  'IA agéntica': 'carbon:flow',
+  'Agentes de código': 'carbon:bot',
+  LLM: 'carbon:machine-learning-model',
+  Ollama: 'simple-icons:ollama',
+  Claude: 'simple-icons:claude',
+  'Claude Code': 'simple-icons:claude',
+  Codex: 'simple-icons:openai',
+  Antigravity: 'carbon:rocket',
 };
 
 export const techIcon = (name: string): string | undefined => map[name];
@@ -80,6 +101,10 @@ const colores: Record<string, string> = {
   'Windows Server': '#4FA8F0', Pentesting: '#FF7A6B', Hardening: '#FFB454', 'Escalada de privilegios': '#B497FF',
   'Análisis de vulnerabilidades': '#4FD8A6', 'Chrome Web Store': '#4285F4', MediaMTX: '#FF7A6B', HLS: '#B497FF',
   'Google Sheets': '#34A853', Cloudflare: '#F6821F',
+  'Android Studio': '#3DDC84', 'Emuladores AVD': '#3DDC84', 'API REST': '#6EA8DE', SQL: '#4DA3D4', VirtualBox: '#5B8CFF', KVM: '#FCC624',
+  QEMU: '#FF6600', 'Servidores autohospedados': '#FFB454', VPS: '#B497FF', 'Compra de dominios': '#4FD8A6', 'API de Meta': '#4C9AFF',
+  EvolutionAPI: '#4ADE80', 'IA generativa': '#B497FF', 'IA agéntica': '#FF7A6B', 'Agentes de código': '#4FD8A6', LLM: '#6EA8DE',
+  Ollama: '#FFFFFF', Claude: '#D97757', 'Claude Code': '#D97757', Codex: '#FFFFFF', Antigravity: '#FFB454',
 };
 
 const aclara = (hex: string): string => {
