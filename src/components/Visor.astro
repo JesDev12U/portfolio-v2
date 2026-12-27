@@ -1,0 +1,42 @@
+---
+// Visor de un documento en un diálogo: imagen con zoom (src/scripts/visor) y cierre.
+// Se abre desde cualquier botón con data-abre="<id>". El contenido del slot va al pie.
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { dialogo, cabecera, titulo as clasesTitulo, cerrar } from './visor-clases';
+
+interface Props {
+  id: string;
+  titulo: string;
+  imagen: ImageMetadata;
+  alt: string;
+  /** Anchos que se generan; el último debería ser el original */
+  anchos?: number[];
+}
+const { id, titulo, imagen, alt, anchos = [720, 1080, 1445, 1870] } = Astro.props;
+
+// Los botones de zoom comparten base; el de − y + son símbolos y el del centro muestra el porcentaje
+const control =
+  'grid h-9 place-items-center rounded-ctl border border-linea-fuerte bg-transparent px-2 leading-none text-texto transition-[background-color,border-color,opacity] enabled:hover:border-texto/40 enabled:hover:bg-texto/8 disabled:opacity-35 max-sm:h-10';
+const simbolo = 'min-w-9 text-[1.125rem] font-medium max-sm:min-w-10';
+const porcentaje = 'min-w-14 font-mono text-[0.875rem] tabular-nums max-sm:min-w-13';
+---
+
+<dialog class={dialogo} id={id} aria-labelledby={`${id}-t`} data-visor data-zoom>
+  <div class={cabecera}>
+    <h2 class={clasesTitulo} id={`${id}-t`}>{titulo}</h2>
+    <div data-zoom-ctl class="flex items-center gap-1 max-sm:gap-0.5" role="group" aria-label="Zoom">
+      <button class:list={[control, simbolo]} type="button" data-z="-" aria-label="Alejar" disabled>−</button>
+      <button class:list={[control, porcentaje]} type="button" data-z="0" aria-label="Ajustar al ancho">100%</button>
+      <button class:list={[control, simbolo]} type="button" data-z="+" aria-label="Acercar">+</button>
+    </div>
+    <button class={cerrar} type="button" data-cerrar aria-label="Cerrar"><Icon name="carbon:close" width="20" height="20" aria-hidden="true" /></button>
+  </div>
+  <div data-cuerpo-visor class="cursor-grab touch-none overflow-hidden overscroll-contain bg-hondo data-mueve:cursor-grabbing">
+    <div data-lienzo class="origin-top-left">
+      <!-- sizes enorme: se pide siempre la versión grande para que el zoom no cambie de archivo -->
+      <Image class="h-auto w-full max-w-none [-webkit-user-drag:none] select-none" src={imagen} alt={alt} widths={anchos} sizes="400vw" loading="lazy" draggable="false" />
+    </div>
+  </div>
+  <slot />
+</dialog>

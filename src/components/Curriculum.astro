@@ -1,0 +1,73 @@
+---
+// Currículum dentro del sitio, con su diseño y armado desde src/data/cv.ts.
+// Se abre desde cualquier botón con data-abre="cv". Con Ctrl+P se imprime solo el documento, en blanco.
+import { Icon } from 'astro-icon/components';
+import { cv } from '../data/cv';
+import { dialogo, cabecera, titulo, cerrar } from './visor-clases';
+
+// Cada clase `print:` cambia a papel blanco y letra oscura solo al imprimir
+const fila = 'grid gap-x-6 gap-y-0.5 break-inside-avoid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline';
+const puesto = 'flex flex-wrap gap-x-2.5 [&>strong]:font-medium [&>span]:text-ac';
+const fecha = 'font-mono text-[0.8125rem] leading-normal tabular-nums text-apagado sm:text-right print:text-tinta-gris';
+const encabezado = 'border-b border-linea pb-2 text-[1.0625rem] font-medium text-texto print:break-after-avoid print:border-tinta-linea print:text-tinta';
+---
+
+<dialog class:list={[dialogo, 'print:static print:m-0 print:open:block print:h-auto print:max-h-none print:w-full print:overflow-visible print:border-0 print:bg-white print:text-tinta']} id="cv" aria-labelledby="cv-t" data-visor>
+  <div class:list={[cabecera, 'print:hidden']}>
+    <h2 class={titulo} id="cv-t">Currículum</h2>
+    <button class={cerrar} type="button" data-cerrar autofocus aria-label="Cerrar currículum"><Icon name="carbon:close" width="20" height="20" aria-hidden="true" /></button>
+  </div>
+
+  <div class="overflow-auto overscroll-contain bg-elev print:overflow-visible print:bg-white">
+    <article class="p-[clamp(1.25rem,4vw,2.5rem)] [--ac:var(--color-azul-claro)] print:p-0 print:text-[9.5pt] print:leading-[1.45] print:text-tinta print:[--ac:var(--color-tinta-acento)]">
+      <header class="border-b border-linea-fuerte pb-5 print:border-tinta-acento">
+        <p class="text-[clamp(1.5rem,4vw,2.25rem)] leading-[1.1] font-medium tracking-tight print:text-[20pt] print:text-tinta" translate="no">{cv.nombre}</p>
+        <p class="mt-2 font-medium text-ac">{cv.titular}</p>
+        <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[0.8125rem] leading-normal text-apagado print:text-tinta-gris">
+          {cv.contacto.map((c) => <li>{c.href ? <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{c.texto}</a> : c.texto}</li>)}
+        </ul>
+      </header>
+
+      <p class="mt-5 text-suave text-pretty print:text-tinta-suave">{cv.resumen}</p>
+
+      {[
+        { id: 'cv-exp', titulo: 'Experiencia profesional', items: cv.experiencia },
+        { id: 'cv-proy', titulo: 'Proyectos relevantes', items: cv.proyectos },
+      ].map((s) => (
+        <section class="mt-7 print:mt-4" aria-labelledby={s.id}>
+          <h3 class={encabezado} id={s.id}>{s.titulo}</h3>
+          {s.items.map((e) => (
+            <div class="mt-4.5">
+              <div class={fila}>
+                <p class={puesto}><strong>{e.titulo}</strong><span>{e.detalle}</span></p>
+                <p class={fecha}>{e.periodo}<br /><span class="opacity-85">{e.lugar}</span></p>
+              </div>
+              <ul class="mt-2.5 grid gap-2 text-suave print:gap-1.2 print:text-tinta-suave">
+                {e.logros.map((l) => (
+                  <li class="relative pl-4.5 text-pretty before:absolute before:top-[0.7em] before:left-0.5 before:h-[1.5px] before:w-1.5 before:bg-ac [&>strong]:font-medium [&>strong]:text-texto print:[&>strong]:text-tinta">{l.titulo && <strong>{l.titulo}: </strong>}{l.texto}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      ))}
+
+      <section class="mt-7 print:mt-4" aria-labelledby="cv-edu">
+        <h3 class={encabezado} id="cv-edu">Educación</h3>
+        {cv.educacion.map((e) => (
+          <div class:list={[fila, 'mt-3.5']}>
+            <p class={puesto}><strong>{e.titulo}</strong><span>{e.escuela}</span></p>
+            <p class={fecha}>{e.nota}</p>
+          </div>
+        ))}
+      </section>
+
+      <section class="mt-7 print:mt-4" aria-labelledby="cv-hab">
+        <h3 class={encabezado} id="cv-hab">Habilidades técnicas</h3>
+        <dl class="mt-3.5 grid gap-3">
+          {cv.habilidades.map((h) => <div class="sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4"><dt class="font-medium text-texto print:text-tinta">{h.area}</dt><dd class="text-suave print:text-tinta-suave">{h.texto}</dd></div>)}
+        </dl>
+      </section>
+    </article>
+  </div>
+</dialog>

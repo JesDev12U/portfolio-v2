@@ -1,0 +1,32 @@
+---
+// Barra superior fija: marca, menú, GitHub, contacto y progreso de lectura.
+import { Icon } from 'astro-icon/components';
+import Boton from './Boton.astro';
+import { menu } from '../data/menu';
+import { socials } from '../data/socials';
+
+const github = socials.find((r) => r.name === 'GitHub')!;
+const transicion = '[transition:translate_.35s_var(--ease-suave),width_.35s_var(--ease-suave),opacity_.2s]';
+---
+
+<header class="sticky top-0 z-30 border-b border-linea bg-fondo">
+  <div class="cuerpo flex min-h-14 items-center gap-6 nav:min-h-18 nav:gap-8">
+    <a class="mr-auto block" href="#inicio" aria-label="JesDev12U, inicio"><img class="h-7 w-auto nav:h-9" src="/logos/jesdev12u-imagotipo-sobre-oscuro.svg" alt="" width="141" height="28" /></a>
+    <nav data-nav class="relative hidden gap-1 nav:flex nav:gap-1.5" aria-label="Secciones">
+      <!-- Fondo que se desliza hacia la opción activa (--x, --w y --on los escribe el script) -->
+      <span class:list={['pointer-events-none absolute inset-y-0 left-0 w-(--w,0px) translate-x-(--x,0px) rounded-ctl bg-texto/8 opacity-(--on,0)', transicion]} aria-hidden="true"></span>
+      {menu.map((m) => <a class="relative rounded-ctl px-3 py-2 text-[0.9375rem] text-suave no-underline transition-colors hover:text-texto aria-current:text-texto nav:px-4 nav:py-2.5 nav:text-[1.0625rem]" href={`#${m.id}`} data-sec={m.id}>{m.label}</a>)}
+    </nav>
+    <a class="grid size-10 place-items-center rounded-ctl text-suave transition-colors hover:bg-texto/8 hover:text-texto nav:size-12" href={github.href} target="_blank" rel="noopener" aria-label="GitHub de JesDev12U (se abre en otra pestaña)" title="GitHub">
+      <Icon class="size-5 nav:size-6" name="simple-icons:github" width="20" height="20" aria-hidden="true" />
+    </a>
+    <Boton tam="barra" class="max-nav:hidden" href="#contacto">Contacto</Boton>
+    <details class="group relative nav:hidden">
+      <summary class="inline-flex min-h-9 cursor-pointer list-none items-center rounded-ctl border border-linea-fuerte px-4 py-1 text-[0.9375rem] font-medium group-open:bg-texto/8 [&::-webkit-details-marker]:hidden">Menú</summary>
+      <nav data-menu-movil class="absolute top-[calc(100%+0.5rem)] right-0 grid min-w-56 rounded-card border border-linea-fuerte bg-elev p-1" aria-label="Secciones">
+        {menu.map((m) => <a class="rounded-ctl px-4 py-3 no-underline hover:bg-texto/8" href={`#${m.id}`}>{m.label}</a>)}
+      </nav>
+    </details>
+  </div>
+  <div class="pointer-events-none absolute -bottom-px left-0 h-0.5 w-full origin-left scale-x-(--p,0) bg-act transition-colors duration-400" aria-hidden="true"></div>
+</header>

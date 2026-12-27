@@ -1,0 +1,68 @@
+---
+// Experiencia laboral: un bloque por empleo. En cada uno, la ficha queda fija a la izquierda y la lista
+// de proyectos se abre con el scroll (la lógica está en src/scripts/trabajo.ts).
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import Tecs from './Tecs.astro';
+import { jobs } from '../data/experience';
+import { techIcon, techColor } from '../data/icons';
+
+const fila = 'grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 border-b border-linea py-2.5';
+const etiqueta = 'font-mono text-[0.875rem] leading-[1.7] text-apagado';
+// Los + de las entradas cerradas giran una tras otra en móvil (lo activa el script con data-invita)
+const invita = 'max-xl:motion-safe:[[data-invita]_details:not([open])_&]:animate-[invita_.9s_var(--ease-suave)_calc(var(--i)*.14s)_2]';
+---
+
+<section id="trabajo" class="border-y border-linea bg-elev py-sec [--ac:var(--color-menta)]" aria-labelledby="h-trabajo">
+  <div class="cuerpo">
+    <h2 class="titulo t-sec" id="h-trabajo">Experiencia laboral</h2>
+    <p class="nota">Dónde he trabajado y lo que construí en producción.</p>
+  </div>
+
+  {jobs.map((j, n) => (
+    <div class="cuerpo mt-[clamp(2rem,5svh,3.5rem)] grid gap-10 xl:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] xl:gap-[clamp(3rem,6vw,6rem)]" data-empleo={n} role="group" aria-label={`${j.role} en ${j.company}`}>
+      <!-- El texto queda fijo; la lista fluye sin huecos y cada entrada se abre sola al pasar por la línea de lectura -->
+      <div class="xl:sticky xl:top-[clamp(5rem,calc(50svh-8rem),12rem)] xl:self-start">
+        <dl class="max-w-96 border-t border-linea-fuerte">
+          <div class={fila}><dt class={etiqueta}>Empresa</dt><dd class="flex items-center gap-2.5 font-medium" translate="no"><Icon class="shrink-0 text-white" name={j.icon} width="28" height="17" aria-hidden="true" />{j.company}</dd></div>
+          <div class={fila}><dt class={etiqueta}>Puesto</dt><dd class="font-medium">{j.role}</dd></div>
+          <div class={fila}><dt class={etiqueta}>Periodo</dt><dd class="font-medium">{j.period}</dd></div>
+          <div class={fila}><dt class={etiqueta}>Lugar</dt><dd class="font-medium">{j.location}</dd></div>
+        </dl>
+      </div>
+      <ul data-entradas class="border-t border-linea-fuerte">
+        {j.projects.map((t, i) => (
+          <li class="border-b border-linea" style={`--i: ${i}`}>
+            <details class="group anima-details" open={i === 0}>
+              <summary class="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-5 py-4 transition-colors hover:bg-texto/3 [&::-webkit-details-marker]:hidden">
+                <h3 class="text-[clamp(1.125rem,1.7vw,1.4rem)] leading-tight font-medium tracking-[-0.01em] text-balance">{t.title}</h3>
+                <span class="hidden items-center gap-2.5 group-open:opacity-0 xl:flex" aria-hidden="true">
+                  {t.stack.filter((n) => techIcon(n)).slice(0, 4).map((n) => <Icon name={techIcon(n)!} width="18" height="18" style={`color: ${techColor(n) ?? 'currentColor'}`} />)}
+                </span>
+                <!-- El + gira a × solo en su trazo, sin caja -->
+                <span
+                  class:list={[
+                    'relative size-4 text-suave group-open:text-texto',
+                    'before:absolute before:inset-x-0 before:top-1/2 before:mt-[-0.75px] before:h-[1.5px] before:bg-current before:transition-[rotate] before:duration-250 before:ease-suave group-open:before:rotate-45',
+                    'after:absolute after:inset-x-0 after:top-1/2 after:mt-[-0.75px] after:h-[1.5px] after:rotate-90 after:bg-current after:transition-[rotate] after:duration-250 after:ease-suave group-open:after:-rotate-45',
+                    invita,
+                  ]}
+                  aria-hidden="true"
+                ></span>
+              </summary>
+              <div class="pb-5">
+                {t.logos && (
+                  <ul class="mb-5 flex flex-wrap items-center gap-x-8 gap-y-3" aria-label="Instituciones">
+                    {t.logos.map((l) => <li><Image class="h-11 w-auto" src={l.src} alt={l.alt} height={72} loading="lazy" style={l.alto ? `height: ${l.alto}rem` : undefined} /></li>)}
+                  </ul>
+                )}
+                <p class="max-w-[62ch] text-suave text-pretty">{t.description}</p>
+                <Tecs class="mt-4" stack={t.stack} />
+              </div>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>

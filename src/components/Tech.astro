@@ -1,0 +1,13 @@
+---
+import { Icon } from 'astro-icon/components';
+import { techIcon, techColor } from '../data/icons';
+
+interface Props { name: string; }
+const { name } = Astro.props;
+const color = techColor(name);
+---
+
+<span class="inline-flex items-center gap-2 font-mono text-[0.875rem] leading-normal text-suave" style={color ? `--tc: ${color}` : undefined}>
+  <Icon class="shrink-0 text-(--tc,var(--color-suave))" name={techIcon(name) ?? 'carbon:code'} width="16" height="16" aria-hidden="true" />
+  <span translate="no">{name}</span>
+</span>

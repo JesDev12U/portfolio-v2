@@ -1,0 +1,34 @@
+---
+// Certificaciones: tabla; cada fila abre su certificado en un visor (sin salir del sitio).
+import { Icon } from 'astro-icon/components';
+import Visor from './Visor.astro';
+import { certifications } from '../data/certifications';
+
+const imagenes = import.meta.glob<{ default: ImageMetadata }>('../assets/certs/*.png', { eager: true });
+---
+
+<section id="certificaciones" class="py-sec [--ac:var(--color-lila)]" aria-labelledby="h-cert">
+  <div class="cuerpo">
+    <h2 class="titulo t-sec" id="h-cert">Certificaciones</h2>
+    <p class="nota">Toca una para ver el certificado sin salir del sitio.</p>
+    <ul class="mt-[clamp(1.5rem,4svh,2.5rem)] border-t border-linea-fuerte">
+      {certifications.map((c, i) => (
+        <li class="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-x-4 gap-y-1 border-b border-linea py-4 md:grid-cols-[2rem_minmax(0,1fr)_7rem_15rem] md:items-center md:gap-6">
+          <span class="row-span-3 mt-0.5 text-(--marca,var(--color-suave)) md:row-auto md:m-0" style={`--marca: ${c.color}`} aria-hidden="true"><Icon name={c.icon} width="28" height="28" /></span>
+          <div class="col-start-2 md:col-auto">
+            <h3 class="text-[1.17em] leading-[1.35] font-medium text-balance">{c.title}</h3>
+            <p class="text-[0.9375rem] text-suave">{c.issuer}</p>
+          </div>
+          <p class="col-start-2 font-mono text-[0.875rem] leading-normal tabular-nums text-apagado md:col-auto">{c.date}</p>
+          <button class="col-start-2 w-fit wrap-anywhere border-0 bg-transparent p-0 text-left text-[0.9375rem] text-ac underline decoration-1 underline-offset-[0.22em] decoration-linea-fuerte transition-[text-decoration-color] md:col-auto md:justify-self-end md:text-right" type="button" data-abre={`cert-${i}`} aria-haspopup="dialog">{c.verify}</button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+{certifications.map((c, i) => (
+  <Visor id={`cert-${i}`} titulo={c.title} imagen={imagenes[`../assets/certs/${c.file}.png`].default} alt={`Certificado: ${c.title}, ${c.issuer}, ${c.date}`}>
+    {c.href && <div data-pie class="border-t border-linea px-5 py-3 text-[0.9375rem]"><a class="text-ac" href={c.href} target="_blank" rel="noopener">Validar en Credly</a></div>}
+  </Visor>
+))}

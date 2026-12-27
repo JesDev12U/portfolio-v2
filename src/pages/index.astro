@@ -1,11 +1,44 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Cabecera from '../components/Cabecera.astro';
+import Hero from '../components/Hero.astro';
+import Conector from '../components/Conector.astro';
+import SobreMi from '../components/SobreMi.astro';
+import Trabajo from '../components/Trabajo.astro';
+import Proyectos from '../components/Proyectos.astro';
+import MasTrabajo from '../components/MasTrabajo.astro';
+import Sitios from '../components/Sitios.astro';
+import Certificaciones from '../components/Certificaciones.astro';
+import Contacto from '../components/Contacto.astro';
+import Curriculum from '../components/Curriculum.astro';
+import Subir from '../components/Subir.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="JesDev12U | Jesús Antonio López Bandala, Ingeniero de Software"
+  description="Portafolio de Jesús Antonio López Bandala (JesDev12U): Ingeniero de Software fullstack con Next.js, TypeScript, Supabase y despliegue en Docker y Linux."
+>
+  <Cabecera />
+
+  <main id="contenido" class="trama">
+    <Hero />
+    <Conector id="1" dir="lr" de="menta" a="azul-claro" />
+    <SobreMi />
+    <Conector id="2" dir="rl" de="azul-claro" a="menta" />
+    <Trabajo />
+    <Proyectos />
+    <MasTrabajo />
+    <Sitios />
+    <Conector id="3" dir="lr" de="ambar" a="lila" />
+    <Certificaciones />
+    <Conector id="4" dir="rl" de="lila" a="coral" />
+    <Contacto />
+  </main>
+
+  <Subir />
+  <Curriculum />
+
+  <script>
+    import '../scripts/main';
+  </script>
 </Layout>

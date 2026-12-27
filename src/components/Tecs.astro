@@ -1,0 +1,11 @@
+---
+// Lista de tecnologías con su ícono (la usan Trabajo, Proyectos, Sitios y Más trabajo).
+import Tech from './Tech.astro';
+
+interface Props { stack: string[]; class?: string; }
+const { stack, class: extra } = Astro.props;
+---
+
+<div class:list={['flex flex-wrap gap-x-5 gap-y-1.5', extra]}>
+  {stack.map((s) => <Tech name={s} />)}
+</div>

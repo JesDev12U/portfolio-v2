@@ -1,0 +1,13 @@
+---
+// Botón flotante para volver arriba; su contorno se ilumina con el progreso de lectura.
+import { Icon } from 'astro-icon/components';
+---
+
+<!-- data-ver lo activa el script al bajar; el contorno avanza con --p -->
+<button
+  class="invisible fixed right-[clamp(1rem,3vw,2rem)] bottom-[clamp(1rem,3vw,2rem)] z-30 grid size-11 place-items-center rounded-ctl border border-linea-fuerte bg-elev p-0 text-texto opacity-0 [transition:opacity_.2s,visibility_0s_.2s,background-color_.15s] hover:bg-elev-alto data-ver:visible data-ver:opacity-100 data-ver:delay-[0s]"
+  type="button" id="subir" aria-label="Volver arriba"
+>
+  <svg class="pointer-events-none absolute -inset-px size-[calc(100%+2px)] fill-none" viewBox="0 0 44 44" aria-hidden="true"><rect class="stroke-act stroke-2 [stroke-dasharray:1] [stroke-dashoffset:calc(1-var(--p,0))] transition-[stroke] duration-400" x="1" y="1" width="42" height="42" rx="4" pathLength="1" /></svg>
+  <Icon name="carbon:arrow-up" width="20" height="20" aria-hidden="true" />
+</button>

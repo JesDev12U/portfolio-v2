@@ -1,0 +1,21 @@
+---
+// Trazo que une dos secciones y se dibuja con el scroll (lo calcula src/scripts/conectores.ts).
+// `de` y `a` son tonos de la paleta definida en src/styles/global.css.
+import type { Tono } from '../data/tonos';
+
+interface Props { id: string; dir: 'lr' | 'rl'; de: Tono; a: Tono; }
+const { id, dir, de, a } = Astro.props;
+---
+
+<div data-conector data-dir={dir} class="pointer-events-none relative z-2 h-[clamp(5rem,15svh,8.5rem)]" aria-hidden="true">
+  <svg class="absolute inset-0 size-full overflow-visible fill-none">
+    <defs>
+      <linearGradient id={`g-${id}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style={`stop-color: var(--color-${de})`} />
+        <stop offset="1" style={`stop-color: var(--color-${a})`} />
+      </linearGradient>
+    </defs>
+    <path class="stroke-texto/10 stroke-1 [stroke-dasharray:1] [stroke-linecap:round] [stroke-linejoin:round]" pathLength="1" />
+    <path class="stroke-2 [stroke-dasharray:1] [stroke-dashoffset:calc(1-var(--cp,0))] [stroke-linecap:round] [stroke-linejoin:round]" pathLength="1" stroke={`url(#g-${id})`} />
+  </svg>
+</div>

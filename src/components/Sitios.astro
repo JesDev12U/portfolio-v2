@@ -1,0 +1,45 @@
+---
+// Sitios publicados: galería horizontal con flechas (la lógica está en src/scripts/sitios.ts).
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Tecs from './Tecs.astro';
+import { sites } from '../data/projects';
+
+const flecha = 'grid size-11 place-items-center rounded-ctl border border-linea-fuerte bg-transparent p-0 text-texto transition-colors enabled:hover:border-texto/40 enabled:hover:bg-texto/8 disabled:opacity-35';
+---
+
+<section id="sitios" class="border-y border-linea bg-hondo py-sec" aria-labelledby="h-sitios">
+  <div class="cuerpo flex flex-wrap items-end justify-between gap-6">
+    <div>
+      <h2 class="titulo t-sec" id="h-sitios">Sitios publicados</h2>
+      <p class="nota">Los construí en Golden Maya. Todos viven en Cloudflare.</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <p class="mr-3 font-mono text-[0.9375rem] leading-none tabular-nums text-apagado"><span class="text-texto" id="cuenta-n">1</span> / {sites.length}</p>
+      <button class={flecha} type="button" id="ant" aria-label="Sitio anterior">
+        <Icon name="carbon:arrow-left" width="20" height="20" aria-hidden="true" />
+      </button>
+      <button class={flecha} type="button" id="sig" aria-label="Sitio siguiente">
+        <Icon name="carbon:arrow-right" width="20" height="20" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+  <div
+    class="relative mt-[clamp(1.25rem,3.5svh,2.5rem)] flex snap-x snap-mandatory gap-[clamp(1.25rem,2.5vw,2rem)] overflow-x-auto px-(--pad) pt-1 pb-4 scroll-px-(--pad) [scrollbar-color:var(--color-linea-fuerte)_transparent] scrollbar-thin wide:px-[calc((100vw-var(--max))/2+var(--pad))] wide:scroll-px-[calc((100vw-var(--max))/2+var(--pad))]"
+    id="carril" tabindex="0" role="region" aria-label="Galería de sitios publicados"
+  >
+    {sites.map((s) => (
+      <article data-sitio class="grid w-[min(84vw,34rem,56svh)] flex-none snap-start content-start gap-3">
+        <div class="overflow-hidden rounded-card border border-linea-fuerte bg-elev">
+          <Image class="aspect-16/10 w-full object-cover object-top" src={s.image} alt={`Captura de ${s.title}`} widths={[480, 960, 1280]} sizes="(min-width: 48rem) 34rem, 84vw" loading="lazy" />
+        </div>
+        <h3 class="text-[clamp(1.25rem,2vw,1.5rem)] leading-[1.2] font-medium tracking-[-0.01em] text-balance">{s.title}</h3>
+        <p class="max-w-[54ch] text-suave text-pretty">{s.description}</p>
+        <Tecs stack={s.stack} />
+        <div class="flex flex-wrap gap-2">
+          {s.links.map((l) => <a class="inline-flex min-h-9 items-center rounded-ctl border border-linea-fuerte px-3.5 py-1 text-[0.9375rem] font-medium text-azul-claro no-underline transition-colors hover:border-azul-claro hover:bg-azul-claro/10" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

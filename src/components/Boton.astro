@@ -1,0 +1,38 @@
+---
+// Botón o enlace con forma de botón. Con `href` es un <a>; sin él, un <button>.
+// Cualquier otro atributo (target, rel, type, data-abre…) pasa tal cual al elemento.
+interface Props {
+  variante?: 'primario' | 'borde';
+  tam?: 'normal' | 'barra' | 'hero' | 'proy';
+  href?: string;
+  class?: string;
+  [atributo: string]: unknown;
+}
+const { variante = 'primario', tam = 'normal', href, class: extra, ...resto } = Astro.props;
+
+const variantes = {
+  primario: 'border-azul bg-azul text-white hover:border-azul-vivo hover:bg-azul-vivo',
+  borde: 'border-linea-fuerte bg-transparent text-texto hover:border-texto/40 hover:bg-texto/6',
+};
+const tamanos = {
+  normal: 'min-h-11 px-5 py-2',
+  barra: 'min-h-9 px-4 py-1 text-[0.9375rem] nav:min-h-11 nav:px-5.5 nav:py-1.5 nav:text-[1.0625rem]',
+  hero: 'min-h-11 px-5 py-2 lg:min-h-13 lg:px-7 lg:text-[1.125rem]',
+  proy: 'min-h-11 px-5 py-2 lg:min-h-12 lg:text-[1.0625rem]',
+};
+const Etiqueta = href ? 'a' : 'button';
+---
+
+<Etiqueta
+  href={href}
+  type={href ? undefined : 'button'}
+  class:list={[
+    'inline-flex items-center justify-center gap-2 rounded-ctl border font-medium no-underline transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98]',
+    variantes[variante],
+    tamanos[tam],
+    extra,
+  ]}
+  {...resto}
+>
+  <slot />
+</Etiqueta>

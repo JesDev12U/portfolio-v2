@@ -1,0 +1,33 @@
+---
+// Cierre: correo, redes y acceso al CV.
+import { Icon } from 'astro-icon/components';
+import { profile } from '../data/profile';
+import { socials } from '../data/socials';
+
+const red = 'inline-flex min-h-10 items-center gap-2 border-0 bg-transparent p-0 text-suave no-underline hover:text-texto';
+---
+
+<section id="contacto" class="border-t border-linea bg-elev py-sec pb-8 [--ac:var(--color-coral)]" aria-labelledby="h-contacto">
+  <div class="cuerpo">
+    <h2 class="titulo max-w-[16ch] text-[clamp(2rem,min(5vw,9svh),4rem)]" id="h-contacto">¿Tienes un producto que construir?</h2>
+    <p class="nota">Cuéntame qué necesitas y te respondo por correo.</p>
+    <a class="mt-[clamp(1.5rem,4svh,2.5rem)] inline-block max-w-full wrap-anywhere text-[clamp(1.25rem,3.6vw,2.5rem)] font-medium tracking-[-0.02em] decoration-2 decoration-ac underline-offset-[0.25em] hover:text-ac" href={`mailto:${profile.email}`} translate="no">{profile.email}</a>
+    <ul class="mt-[clamp(1.5rem,4svh,2.25rem)] flex flex-wrap gap-x-7 gap-y-2">
+      {socials.map((r) => (
+        <li>
+          <a class={red} href={r.href} target="_blank" rel="noopener">
+            <Icon name={r.icon} width="20" height="20" aria-hidden="true" />
+            {r.name}
+          </a>
+        </li>
+      ))}
+      <li>
+        <button class={red} type="button" data-abre="cv">
+          <Icon name="carbon:document-view" width="20" height="20" aria-hidden="true" />
+          Ver CV
+        </button>
+      </li>
+    </ul>
+    <p class="mt-[clamp(2.5rem,7svh,4.5rem)] flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-linea pt-5 text-[0.875rem] text-apagado"><img class="h-6 w-auto" src="/logos/jesdev12u-logotipo-sobre-oscuro.svg" alt="JesDev12U" width="143" height="28" /><span>{profile.name}, {profile.location}</span></p>
+  </div>
+</section>

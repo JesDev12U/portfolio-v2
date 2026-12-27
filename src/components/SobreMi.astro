@@ -1,0 +1,29 @@
+---
+// Sobre mí: texto a la izquierda y ficha de datos (formación, escuelas, idiomas) a la derecha.
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { profile } from '../data/profile';
+---
+
+<section id="sobre-mi" class="py-sec" aria-labelledby="h-sobre">
+  <div class="cuerpo">
+    <h2 class="titulo t-sec" id="h-sobre">Sobre mí</h2>
+    <div class="mt-[clamp(1.5rem,4svh,3rem)] grid gap-10 lg:grid-cols-2 lg:gap-20">
+      <div class="grid max-w-160 content-center gap-5 text-[1.125rem] leading-[1.65] text-suave text-pretty lg:max-w-176 lg:gap-6 lg:text-[1.375rem] [&>p:first-child]:text-texto">
+        {profile.about.map((p) => <p>{p}</p>)}
+      </div>
+      <dl class="self-start border-t border-linea-fuerte">
+        {profile.facts.map((f) => (
+          <div class="grid min-h-23 grid-cols-[4rem_8rem_minmax(0,1fr)] items-center gap-4 border-b border-linea py-3 max-xs:grid-cols-[4rem_minmax(0,1fr)] max-xs:gap-x-3 max-xs:gap-y-0 lg:min-h-26 lg:grid-cols-[4.5rem_9rem_minmax(0,1fr)]">
+            <!-- Íconos de línea y escudos caben en el mismo cuadro y quedan centrados en la misma columna -->
+            {'logo' in f
+              ? <span class="grid size-16 place-items-center text-ac max-xs:row-span-2 lg:size-18"><Image class="size-13 object-contain lg:size-15" src={f.logo} alt={f.alt} widths={[96, 192]} sizes="3.25rem" loading="lazy" /></span>
+              : <span class="grid size-16 place-items-center text-ac max-xs:row-span-2 lg:size-18" aria-hidden="true"><Icon class="size-10 lg:size-12" name={f.icon} /></span>}
+            <dt class="font-mono text-[0.875rem] leading-[1.7] text-apagado max-xs:col-start-2 lg:text-[1rem]">{f.label}</dt>
+            <dd class="font-medium max-xs:col-start-2 lg:text-[1.25rem]">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
